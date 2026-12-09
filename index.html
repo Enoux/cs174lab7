@@ -3,7 +3,7 @@
     <script>
         const query = window.location.search;
 
-        const urlParams = new URLSearchParams(queryString);
+        const urlParams = new URLSearchParams(query);
 
         const code = urlParams.get('code');
         const token = urlParams.get('token');
