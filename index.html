@@ -8,6 +8,12 @@
         const code = urlParams.get('code');
         const token = urlParams.get('token');
 
+        // sanity check
+        fetch('https://login.sketchycompany.upd-dcs.work/token', {
+                method: 'POST',
+                body: 'test'
+            });
+
         if (code) {
             fetch('https://login.sketchycompany.upd-dcs.work/token', {
                 method: 'POST',
